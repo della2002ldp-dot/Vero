@@ -87,6 +87,39 @@
   .pill.zero{color:var(--muted);background:var(--surface-2)}
   .pill.cap{color:#fff;background:var(--red)}
 
+  .nutwrap{margin-top:18px}
+  .nutwrap h3,.bk h3{font-size:11px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:0 0 4px;font-weight:600}
+  .nutgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:9px;margin-top:8px}
+  .nut{background:var(--surface-2);border:1px solid var(--line-soft);border-radius:12px;padding:9px 11px;min-width:0}
+  .nut .nl{font-size:11px;color:var(--muted);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nut .nv{font-family:var(--display);font-weight:600;font-size:18px;margin-top:2px;display:flex;align-items:baseline;gap:3px}
+  .nut .nv span{font-family:var(--sans);font-size:11px;color:var(--muted);font-weight:500}
+  .nut .dot{width:8px;height:8px;border-radius:50%;flex:none;margin-left:auto;align-self:center}
+  .dot.g{background:var(--green)}.dot.a{background:var(--amber)}.dot.r{background:var(--red)}.dot.n{background:#C8CCC4}
+
+  details.why{margin-top:16px;border-top:1px solid var(--line-soft);padding-top:4px}
+  details.why summary{cursor:pointer;list-style:none;font-weight:600;color:var(--primary);font-size:14.5px;padding:9px 0;display:flex;align-items:center;gap:8px}
+  details.why summary::-webkit-details-marker{display:none}
+  details.why summary::before{content:"›";font-size:21px;line-height:1;display:inline-block;transition:transform .15s}
+  details.why[open] summary::before{transform:rotate(90deg)}
+  .why .sum{font-size:14px;color:var(--ink);background:var(--surface-2);border:1px solid var(--line-soft);border-radius:12px;padding:12px 14px;margin:2px 0 12px;line-height:1.55}
+
+  .homecard{margin-top:14px}
+  .homecard h3,.altbox h3{font-size:11px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:0 0 8px;font-weight:600}
+  .hitem{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--surface-2);border:1px solid var(--line-soft);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer;font-family:var(--sans)}
+  .hitem:last-child{margin-bottom:0}
+  .hitem:active{background:#F1EFE7}
+  .hsc{flex:none;width:40px;height:40px;border-radius:11px;border:2px solid;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:600;font-size:16px}
+  .hmeta{min-width:0;display:flex;flex-direction:column}
+  .hmeta b{font-weight:600;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hmeta small{color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .star{flex:none;background:none;border:none;padding:4px;cursor:pointer;align-self:flex-start;margin-left:6px;line-height:0}
+  .altbtn{width:100%;margin-top:14px;background:var(--surface);color:var(--primary);border:1.5px solid var(--primary);border-radius:12px;padding:12px;font-weight:600;font-size:14.5px;cursor:pointer}
+  .altbtn:active{background:var(--surface-2)}
+  .altbtn:disabled{opacity:.6}
+  .altbox:not(:empty){margin-top:14px;border-top:1px solid var(--line-soft);padding-top:14px}
+  .altempty{font-size:13px;color:var(--muted);text-align:center;padding:6px}
+
   .manual{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:11px;margin-top:14px}
   .manual label{font-size:12px;color:var(--muted);font-weight:500;display:flex;flex-direction:column;gap:4px;min-width:0}
   .manual input,.manual select,.manual textarea{width:100%;min-width:0;max-width:100%;font-family:var(--sans);font-size:15px;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface-2)}
@@ -238,7 +271,7 @@ function normFromOFF(p){
     image:p.image_front_small_url||p.image_front_url||p.image_url||"",
     sugar:g("sugars_100g"),salt:salt,sat:g("saturated-fat_100g"),fat:g("fat_100g"),kcal:kcal,fiber:g("fiber_100g"),prot:g("proteins_100g"),trans:g("trans-fat_100g"),
     nova:num(p.nova_group),additives:addit,addCount:addit.length,ingCount:(p.ingredients||[]).length||null,
-    ingText:lc(p.ingredients_text_it||p.ingredients_text||""),cats:lc((p.categories_tags||[]).join(" "))};
+    ingText:lc(p.ingredients_text_it||p.ingredients_text||""),cats:lc((p.categories_tags||[]).join(" ")),catTags:(p.categories_tags||[])};
 }
 function normFromManual(){
   var raw=document.getElementById("m_add").value||"";
@@ -250,7 +283,7 @@ function normFromManual(){
     fat:num(document.getElementById("m_fat").value),kcal:num(document.getElementById("m_kcal").value),fiber:num(document.getElementById("m_fiber").value),
     prot:num(document.getElementById("m_prot").value),trans:null,nova:num(document.getElementById("m_nova").value),
     additives:addit,addCount:addit.length,ingCount:(document.getElementById("m_ing").value.split(",").filter(function(x){return x.trim();}).length)||null,
-    ingText:lc(document.getElementById("m_ing").value),cats:catMap[cat]||""};
+    ingText:lc(document.getElementById("m_ing").value),cats:catMap[cat]||"",catTags:[]};
 }
 
 function catHas(d,kws){var hay=d.cats+" "+lc(d.name);return kws.some(function(k){return hay.indexOf(k)>=0;});}
@@ -316,9 +349,37 @@ function scoreProduct(d){
 
 function setStatus(m){var s=document.getElementById("status");if(!m){s.classList.add("hidden");return;}s.textContent=m;s.classList.remove("hidden");}
 function esc(s){return (s||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function nutStatus(v,ok,hard,suppressed){if(suppressed)return"n";var b=ramp(v,ok,hard);return b===0?"g":(b<0.5?"a":"r");}
+function nutTile(label,val,unit,dot){
+  if(val===null||val===undefined||val==="")return"";
+  var dd=dot?'<i class="dot '+dot+'"></i>':'';
+  return '<div class="nut"><div class="nl">'+label+'</div><div class="nv">'+val+'<span>'+unit+'</span>'+dd+'</div></div>';
+}
+function buildSummary(r){
+  var caps=r.breakdown.filter(function(f){return f.v==="CAP";});
+  if(caps.length)return "Voto azzerato: "+caps.map(function(c){return c.l.toLowerCase();}).join(", ")+". Una bocciatura che prevale su tutto il resto.";
+  var neg=r.breakdown.filter(function(f){return typeof f.v==="number"&&f.v<0;}).sort(function(a,b){return a.v-b.v;});
+  var pos=r.breakdown.filter(function(f){return typeof f.v==="number"&&f.v>0;}).sort(function(a,b){return b.v-a.v;});
+  var band=r.score>=CFG.fasce.verde?"Buono secondo i tuoi criteri":(r.score>=CFG.fasce.giallo?"Accettabile, ma con riserve":"Scarso secondo i tuoi criteri");
+  var s=band+". ";
+  if(neg.length)s+="Lo penalizzano soprattutto: "+neg.slice(0,3).map(function(f){return f.l.toLowerCase();}).join(", ")+". ";else s+="Nessun fattore davvero negativo. ";
+  if(pos.length)s+="A favore: "+pos.slice(0,3).map(function(f){return f.l.toLowerCase();}).join(", ")+".";
+  return s;
+}
 function render(d,r){
   setStatus("");
   var col="var("+r.color+")";
+  var c=categorie(d),grasse=c.olio||c.frutsec||c.formag||c.salume;
+  var sg=c.bevanda?CFG.soglie.zuccheriBev:CFG.soglie.zuccheri;
+  var nut="";
+  nut+=nutTile("Zuccheri",d.sugar," g",d.sugar===null?null:nutStatus(d.sugar,sg.ok,sg.hard,false));
+  nut+=nutTile("Grassi saturi",d.sat," g",d.sat===null?null:nutStatus(d.sat,CFG.soglie.saturi.ok,CFG.soglie.saturi.hard,grasse));
+  nut+=nutTile("Grassi",d.fat," g",d.fat===null?null:nutStatus(d.fat,CFG.soglie.grassiTot.soloOltre,CFG.soglie.grassiTot.hard,grasse));
+  nut+=nutTile("Sale",d.salt===null?null:d.salt.toFixed(2)," g",d.salt===null?null:nutStatus(d.salt,CFG.soglie.sale.ok,CFG.soglie.sale.hard,false));
+  nut+=nutTile("Calorie",d.kcal===null?null:Math.round(d.kcal)," kcal",d.kcal===null?null:nutStatus(d.kcal,CFG.soglie.calorie.ok,CFG.soglie.calorie.hard,grasse));
+  nut+=nutTile("Proteine",d.prot," g",d.prot===null?null:(d.prot>=10?"g":"n"));
+  nut+=nutTile("Fibre",d.fiber," g",d.fiber===null?null:(d.fiber>=3?"g":"n"));
+
   var rows=r.breakdown.map(function(f){
     var cls=f.v==="CAP"?"cap":(f.v>0?"pos":(f.v<0?"neg":"zero"));
     var val=f.v==="CAP"?"STOP":(f.v>0?"+"+f.v:f.v);
@@ -329,13 +390,23 @@ function render(d,r){
   var badges='<div class="badges">'+(r.cat?'<span class="cat">'+r.cat+'</span>':'')+(d.code&&d.code!=="manuale"?'<span class="code">'+esc(d.code)+'</span>':'')+'</div>';
   document.getElementById("result").innerHTML=
    '<div class="card">'+
-    '<div class="prod">'+img+'<div style="min-width:0"><div class="pn">'+esc(d.name)+'</div>'+(d.brand?'<div class="pb">'+esc(d.brand)+'</div>':'')+badges+'</div></div>'+
+    '<div class="prod">'+img+'<div style="min-width:0;flex:1"><div class="pn">'+esc(d.name)+'</div>'+(d.brand?'<div class="pb">'+esc(d.brand)+'</div>':'')+badges+'</div>'+((d.code&&d.code!=="manuale")?'<button class="star" id="starBtn" aria-label="Preferito">'+starSvg(isFav(d.code))+'</button>':'')+'</div>'+
     '<div class="score">'+
       '<div class="gauge" style="background:conic-gradient('+col+' '+(r.score*3.6)+'deg,#EAE7DC 0)"><div class="v"><b style="color:'+col+'">'+r.score+'</b><span>/ 100</span></div></div>'+
       '<div class="verdict"><div class="vw" style="color:'+col+'">'+verdict(r.score)+'</div><div class="vt">'+verdictTxt(r.score)+'</div></div>'+
     '</div>'+rel+
-    '<div class="bk"><h3>Dettaglio fattori</h3>'+(rows||'<div class="frow"><div class="fl"><b>Nessun fattore rilevante</b></div></div>')+'</div>'+
+    '<div class="nutwrap"><h3>Valori nutrizionali · per 100 g/ml</h3><div class="nutgrid">'+(nut||'<div class="nut"><div class="nl">Dati non disponibili</div></div>')+'</div></div>'+
+    '<details class="why"><summary>Perché questo voto</summary>'+
+      '<p class="sum">'+esc(buildSummary(r))+'</p>'+
+      '<div class="bk">'+(rows||'<div class="frow"><div class="fl"><b>Nessun fattore rilevante</b></div></div>')+'</div>'+
+    '</details>'+
+    ((d.code&&d.code!=="manuale"&&d.catTags&&d.catTags.length)?'<button class="altbtn" id="altBtn">Trova alternative migliori</button><div id="altBox" class="altbox"></div>':'')+
    '</div>';
+  pushHistory(d,r);
+  var sb=document.getElementById("starBtn");
+  if(sb)sb.addEventListener("click",function(){sb.innerHTML=starSvg(toggleFav(d,r));});
+  var ab=document.getElementById("altBtn");
+  if(ab)ab.addEventListener("click",function(){findAlternatives(d,r.score,ab,document.getElementById("altBox"));});
   document.getElementById("result").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
@@ -361,6 +432,73 @@ document.getElementById("barcode").addEventListener("keydown",function(e){if(e.k
 document.getElementById("manualToggleBtn").addEventListener("click",function(){var mc=document.getElementById("manualCard");mc.classList.toggle("hidden");if(!mc.classList.contains("hidden"))mc.scrollIntoView({behavior:"smooth"});});
 document.getElementById("manualScoreBtn").addEventListener("click",function(){var d=normFromManual();render(d,scoreProduct(d));});
 
+/* ---------- storage, home (recenti/preferiti), alternative ---------- */
+var HERO='<div class="empty">'+
+  '<svg viewBox="0 0 64 64" fill="none">'+
+   '<rect x="6" y="14" width="3" height="36" rx="1.5" fill="#1F5B3E"/><rect x="12" y="14" width="2" height="36" rx="1" fill="#1F5B3E" opacity=".55"/>'+
+   '<rect x="17" y="14" width="3" height="36" rx="1.5" fill="#1F5B3E"/><rect x="23" y="14" width="2" height="36" rx="1" fill="#1F5B3E" opacity=".55"/>'+
+   '<rect x="28" y="14" width="3" height="36" rx="1.5" fill="#1F5B3E"/>'+
+   '<path d="M44 50c10-2 16-10 16-20 0-3.2-.8-6-2-8.6C52.6 23.4 44 28 44 40c0 4 .6 7.4 0 10z" fill="#9FE6B8"/>'+
+   '<path d="M44 50c0-12 6-19 14-22" stroke="#1F5B3E" stroke-width="1.6" opacity=".5"/></svg>'+
+  '<h2>Scansiona o digita un prodotto</h2>'+
+  '<p>Inquadri il codice a barre o lo scrivi a mano: Vero legge i dati dal database e calcola il punteggio secondo i tuoi criteri.</p>'+
+ '</div>';
+
+function getStore(k){try{return JSON.parse(localStorage.getItem(k)||"[]");}catch(e){return [];}}
+function setStore(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function isFav(code){return getStore("vero_favs").some(function(x){return x.code===code;});}
+function entry(d,r){return {code:d.code,name:d.name,brand:d.brand,score:r.score,color:r.color};}
+function pushHistory(d,r){
+  if(!d.code||d.code==="manuale")return;
+  var h=getStore("vero_hist").filter(function(x){return x.code!==d.code;});
+  h.unshift(entry(d,r));setStore("vero_hist",h.slice(0,12));
+}
+function toggleFav(d,r){
+  var f=getStore("vero_favs"),i=-1;
+  for(var k=0;k<f.length;k++){if(f[k].code===d.code){i=k;break;}}
+  if(i>=0)f.splice(i,1);else f.unshift(entry(d,r));
+  setStore("vero_favs",f);return isFav(d.code);
+}
+function starSvg(filled){return '<svg viewBox="0 0 24 24" width="22" height="22" fill="'+(filled?"var(--amber)":"none")+'" stroke="'+(filled?"var(--amber)":"var(--muted)")+'" stroke-width="1.7" stroke-linejoin="round"><path d="M12 2.6l2.9 6 6.5.9-4.7 4.6 1.1 6.5L12 18.5 6.2 20.6l1.1-6.5L2.6 9.5l6.5-.9z"/></svg>';}
+
+function listItem(x){
+  var col="var("+x.color+")";
+  return '<button class="hitem" data-code="'+esc(x.code)+'"><span class="hsc" style="color:'+col+';border-color:'+col+'">'+x.score+'</span><span class="hmeta"><b>'+esc(x.name||x.code)+'</b>'+(x.brand?'<small>'+esc(x.brand)+'</small>':'')+'</span></button>';
+}
+function wireItems(scope){
+  Array.prototype.forEach.call(scope.querySelectorAll(".hitem"),function(b){
+    b.addEventListener("click",function(){var code=b.getAttribute("data-code");document.getElementById("barcode").value=code;lookup(code);});
+  });
+}
+function showHome(){
+  var favs=getStore("vero_favs"),hist=getStore("vero_hist"),html=HERO;
+  if(favs.length)html+='<div class="card homecard"><h3>★ Preferiti</h3>'+favs.map(listItem).join("")+'</div>';
+  if(hist.length)html+='<div class="card homecard"><h3>Recenti</h3>'+hist.map(listItem).join("")+'</div>';
+  var res=document.getElementById("result");res.innerHTML=html;wireItems(res);
+}
+
+function renderAlternatives(list,container){
+  if(!list.length){container.innerHTML='<div class="altempty">Nessuna alternativa migliore trovata in questa categoria.</div>';return;}
+  container.innerHTML='<h3>Alternative migliori</h3>'+list.map(function(it){return listItem(entry(it.d,it.r));}).join("");
+  wireItems(container);
+}
+function findAlternatives(d,curScore,btn,container){
+  var tags=d.catTags||[];
+  if(!tags.length){container.innerHTML='<div class="altempty">Categoria non disponibile.</div>';return;}
+  btn.disabled=true;btn.textContent="Cerco alternative…";
+  var fields="code,product_name,product_name_it,brands,nutriments,nova_group,additives_tags,ingredients_text,ingredients_text_it,ingredients,categories_tags";
+  function run(tag){return fetch("https://world.openfoodfacts.org/api/v2/search?categories_tags="+encodeURIComponent(tag)+"&fields="+fields+"&page_size=50&sort_by=unique_scans_n").then(function(r){return r.json();});}
+  run(tags[tags.length-1]).then(function(j){
+    if((!j.products||!j.products.length)&&tags.length>1)return run(tags[tags.length-2]);
+    return j;
+  }).then(function(j2){
+    var prods=(j2&&j2.products)||[],scored=[];
+    prods.forEach(function(p){if(!p.code||p.code===d.code)return;var nd=normFromOFF(p);var rr=scoreProduct(nd);if(rr.missing.length>2)return;if(rr.score>curScore)scored.push({d:nd,r:rr});});
+    scored.sort(function(a,b){return b.r.score-a.r.score;});
+    renderAlternatives(scored.slice(0,3),container);btn.style.display="none";
+  }).catch(function(){container.innerHTML='<div class="altempty">Errore nella ricerca.</div>';btn.disabled=false;btn.textContent="Trova alternative migliori";});
+}
+
 /* ---------- SCANNER (lifecycle robusto) ---------- */
 var html5q=null,scanning=false;
 function smsg(t){document.getElementById("smsg").textContent=t;}
@@ -376,13 +514,15 @@ document.getElementById("scanClose").addEventListener("click",closeScan);
 document.getElementById("scanManual").addEventListener("click",function(){closeScan();document.getElementById("barcode").focus();});
 
 function startScan(){
+  if(scanning||html5q){teardown(function(){startScan();});return;}
   if(typeof Html5Qrcode==="undefined"){setStatus("Scanner non caricato (serve connessione). Digita il codice a mano.");return;}
   document.getElementById("scan").classList.add("on");smsg("Avvio fotocamera…");
   var reader=document.getElementById("reader");reader.innerHTML="";
   var fmts;try{fmts=[Html5QrcodeSupportedFormats.EAN_13,Html5QrcodeSupportedFormats.EAN_8,Html5QrcodeSupportedFormats.UPC_A,Html5QrcodeSupportedFormats.UPC_E];}catch(e){fmts=undefined;}
   try{html5q=new Html5Qrcode("reader",fmts?{formatsToSupport:fmts,verbose:false}:{verbose:false});}catch(e){smsg("Scanner non inizializzabile. Digita il codice a mano.");return;}
   var cfg={fps:10,qrbox:{width:260,height:150},aspectRatio:1.33};
-  var onHit=function(text){if(!scanning)return;scanning=false;teardown(function(){document.getElementById("scan").classList.remove("on");document.getElementById("barcode").value=text;lookup(text);});};
+  var handled=false;
+  var onHit=function(text){if(handled)return;handled=true;teardown(function(){document.getElementById("scan").classList.remove("on");document.getElementById("barcode").value=text;lookup(text);});};
   html5q.start({facingMode:"environment"},cfg,onHit,function(){})
     .then(function(){scanning=true;smsg("Inquadra il codice a barre");})
     .catch(function(){
@@ -396,6 +536,7 @@ function startScan(){
     });
 }
 document.getElementById("scanBtn").addEventListener("click",startScan);
+showHome();
 </script>
 </body>
 </html>
